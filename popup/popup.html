@@ -39,6 +39,24 @@
         </div>
       </div>
 
+      <details class="save-section" id="sheetSettings">
+        <summary>Google Sheets</summary>
+        <form id="sheetForm">
+          <div class="input-group">
+            <label for="sheetUrl">Spreadsheet URL or ID</label>
+            <input id="sheetUrl" type="text" required>
+          </div>
+          <div class="input-group">
+            <label for="sheetTab">Tab name</label>
+            <input id="sheetTab" type="text" value="Inbox" required>
+          </div>
+          <button type="submit">Connect</button>
+          <button type="button" id="sheetRetry">Sync pending</button>
+          <button type="button" id="sheetDisconnect">Disconnect</button>
+        </form>
+      </details>
+      <p id="sheetStatus" role="status"></p>
+
       <div class="filter-section">
         <div class="filter-controls">
           <input type="text" id="searchInput" placeholder="Search links...">
@@ -135,6 +153,6 @@
     </div>
   </footer>
 
-  <script src="popup.js"></script>
+  <script type="module" src="popup.js"></script>
 </body>
 </html>

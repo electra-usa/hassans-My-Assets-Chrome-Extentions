@@ -1,3 +1,7 @@
+import { initSheetControls, queueLink, syncPendingLinks } from './sheets.mjs';
+
+initSheetControls();
+
 // Emoji data structure
 const emojiData = {
   smileys: [
@@ -490,34 +494,33 @@ customEmojiInput.addEventListener('keypress', (e) => {
 
 // Save current page
 saveButton.addEventListener('click', async () => {
-  const tab = await getCurrentTab();
-  if (!tab) return;
+  saveButton.disabled = true;
+  try {
+    const tab = await getCurrentTab();
+    if (!tab?.url) return;
 
-  const link = {
-    url: tab.url,
-    title: tab.title,
-    favicon: tab.favIconUrl || '',
-    description: descriptionInput.value.trim(),
-    tags: tagsInput.value.split(',').map(tag => tag.trim()).filter(tag => tag),
-    timestamp: Date.now()
-  };
+    const link = {
+      url: tab.url,
+      title: tab.title || tab.url,
+      favicon: tab.favIconUrl || '',
+      description: descriptionInput.value.trim(),
+      tags: tagsInput.value.split(',').map(tag => tag.trim()).filter(tag => tag),
+      timestamp: Date.now()
+    };
 
-  // Get existing links
-  const { links = [] } = await chrome.storage.local.get('links');
-  
-  // Add new link
-  links.unshift(link);
-  
-  // Save to storage
-  await chrome.storage.local.set({ links });
-  
-  // Reset inputs
-  descriptionInput.value = '';
-  tagsInput.value = '';
-  
-  // Refresh display
-  loadLinks();
-  updateTagFilter();
+    const queued = await queueLink(link);
+    descriptionInput.value = '';
+    tagsInput.value = '';
+    loadLinks();
+    updateTagFilter();
+
+    if (queued) await syncPendingLinks();
+  } catch (error) {
+    document.getElementById('sheetStatus').textContent = 'Could not save this link.';
+    console.error(error);
+  } finally {
+    saveButton.disabled = false;
+  }
 });
 
 // Get current tab

@@ -9,8 +9,14 @@
     "storage",
     "activeTab",
     "clipboardWrite",
-    "downloads"
+    "downloads",
+    "identity"
   ],
+  "host_permissions": ["https://sheets.googleapis.com/*"],
+  "oauth2": {
+    "client_id": "YOUR_CHROME_EXTENSION_CLIENT_ID.apps.googleusercontent.com",
+    "scopes": ["https://www.googleapis.com/auth/spreadsheets"]
+  },
   "action": {
     "default_popup": "popup/popup.html"
   },

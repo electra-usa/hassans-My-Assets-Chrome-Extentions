@@ -1,6 +1,29 @@
 # My Assets - Chrome Extension
 
-A privacy-focused Chrome extension for writers and content creators to organize their digital assets. Save and manage links, brand colors, and images all in one place, with everything stored locally in your browser.
+A Chrome extension for writers and content creators to organize their links, brand colors, and images locally, with optional Google Sheets sync for saved web links.
+
+## Google Sheets link intake
+
+1. Open your existing spreadsheet and create or choose a dedicated tab, such as `Inbox`. Paste this tab-separated header row into cell A1.
+
+   ```text
+   id	captured_at	url	title	description	tags	type	workflow	status
+   ```
+
+2. Enable the Google Sheets API in a Google Cloud project. Configure Google Auth, add your account as a test user if required, and create a **Chrome Extension** OAuth client for this extension's ID. Load the unpacked extension and check its ID at `chrome://extensions`. If you need a stable ID across installations, follow [Chrome's OAuth setup guide](https://developer.chrome.com/docs/extensions/how-to/integrate/oauth).
+3. Replace the placeholder `oauth2.client_id` in `manifest.json` with that OAuth client ID and reload the extension. The Sheets scope grants read/write access to spreadsheets your Google account can access. The extension uses the configured spreadsheet and tab.
+4. In **Links → Google Sheets**, enter the spreadsheet URL or ID and the exact tab name. Click **Connect** and authorize with a Google account that can edit the sheet.
+5. Click **Save Current Page** on a web page. The extension saves a local copy and attempts to append the row. Use **Sync pending** if sign-in expires, the popup closes before sync completes, or Sheets is unavailable. Pending items retain their original destination. Disconnecting pauses sync and new saves stay local.
+
+### Routing rows from the inbox
+
+| Type | Workflow value | Initial status |
+| --- | --- | --- |
+| `youtube_video` | `youtube_transcript` | `pending` |
+| `skool` | `skool_archive` | `pending` |
+| `web_link` | blank | `needs_review` |
+
+The extension classifies URLs and appends rows. A future dispatcher can select `pending` rows by the `workflow` column, use the stable `id` as its idempotency key, and update the status as each workflow runs. Keep the ID column intact so a sync retry can recognize a row already present. Existing local links are not backfilled by connecting a sheet.
 
 ## Features
 
@@ -29,8 +52,7 @@ A privacy-focused Chrome extension for writers and content creators to organize 
 
 ## Privacy First
 
-- **100% Local Storage**: All your data is stored locally in your browser
-- **No External Servers**: We don't collect or transmit any data
+- **Local Storage**: Assets are stored in your browser. When Sheets sync is connected, saved web links and their metadata are also sent to the configured Google spreadsheet.
 - **Offline Capable**: Works without an internet connection
 - **No Analytics**: Zero tracking or usage monitoring
 
