@@ -1,6 +1,8 @@
 import { initSheetControls, queueLink, syncPendingLinks } from './sheets.mjs';
+import { initFavorites } from './favorites.mjs';
 
 initSheetControls();
+initFavorites();
 
 // Emoji data structure
 const emojiData = {

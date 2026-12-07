@@ -27,6 +27,10 @@ The extension classifies URLs and appends rows. A future dispatcher can select `
 
 ## Features
 
+### Favorite prompts
+
+Open **Favorites** to search reusable AI prompts by shortcut or text. Choose **Copy prompt** to paste the full prompt into any AI tool. The extension includes `//explainitlikeim12` as a starter and lets you add, edit, or delete your own prompts. Prompts are stored locally. Shortcuts are for finding prompts in the popup.
+
 ### 📝 Links Management
 
 - Save links from any webpage with one click

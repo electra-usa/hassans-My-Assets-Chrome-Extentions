@@ -69,7 +69,7 @@ body {
 }
 
 .tab-button {
-  padding: 8px 15px;
+  padding: 8px 9px;
   border: 1px solid #ddd;
   border-radius: 4px;
   background: #f8f9fa;
@@ -706,4 +706,38 @@ input, select {
 .emoji-grid {
   padding-bottom: 20px;
   margin-bottom: 10px;
+}
+.favorite-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.favorite-list li {
+  background: white;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  margin: 8px 0;
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
+
+.favorite-list p {
+  margin: 6px 0;
+  white-space: pre-wrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.favorite-list button + button {
+  margin-left: 6px;
+}
+
+#favoriteForm textarea {
+  box-sizing: border-box;
+  width: 100%;
+  resize: vertical;
+  font: inherit;
 }

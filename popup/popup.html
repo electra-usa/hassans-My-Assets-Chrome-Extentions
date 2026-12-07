@@ -24,6 +24,7 @@
       <button class="tab-button" data-tab="colors">Colors</button>
       <button class="tab-button" data-tab="images">Images</button>
       <button class="tab-button" data-tab="emojis">Emojis</button>
+      <button class="tab-button" data-tab="favorites">Favorites</button>
     </div>
 
     <div class="tab-content active" id="links-tab">
@@ -96,6 +97,32 @@
       
       <div class="images-grid" id="imagesGrid">
         <!-- Images will be added here dynamically -->
+      </div>
+    </div>
+
+    <div class="tab-content" id="favorites-tab">
+      <div class="save-section">
+        <div class="input-group">
+          <label for="favoriteSearch">Search favorite prompts</label>
+          <input id="favoriteSearch" type="search" placeholder="Search by shortcut or prompt">
+        </div>
+        <details id="favoriteEditor">
+          <summary>Add a prompt</summary>
+          <form id="favoriteForm">
+            <div class="input-group">
+              <label for="favoriteShortcut">Shortcut</label>
+              <input id="favoriteShortcut" placeholder="//explainitlikeim12" maxlength="64" required>
+            </div>
+            <div class="input-group">
+              <label for="favoritePrompt">Prompt</label>
+              <textarea id="favoritePrompt" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="primary-button">Save prompt</button>
+            <button type="button" id="favoriteCancel">Cancel</button>
+          </form>
+        </details>
+        <p id="favoriteStatus" role="status"></p>
+        <ul id="favoriteList" class="favorite-list"></ul>
       </div>
     </div>
 
